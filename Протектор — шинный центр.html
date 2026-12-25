@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Протектор — шинный центр</title>
+<meta name="claude:search" content="Демо-сайт шинного центра: каталог шин с фильтрами по сезону и диаметру, цены на шиномонтаж и форма заявки. Тёмно-синий и жёлтый дизайн.">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Golos+Text:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef0f3;--card:#fff;--ink:#16233b;--mut:#596579;--acc:#ffc61a;--line:#cfd5de;--hero:#16233b}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#101826;--card:#1a2537;--ink:#edf1f7;--mut:#a4b0c4;--line:#31405a;--hero:#0a111e}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#101826;--card:#1a2537;--ink:#edf1f7;--mut:#a4b0c4;--line:#31405a;--hero:#0a111e}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0)}
+*,*:before,*:after{box-sizing:inherit}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Golos Text",system-ui,sans-serif}
+h1,h2,.price{font-family:Unbounded,system-ui,sans-serif;line-height:1.2}
+.wrap{max-width:1000px;margin:auto;padding:0 16px}
+header{background:var(--hero);color:#fff;padding:16px 0 0}
+nav{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+nav b{margin-right:auto;font:800 18px Unbounded,sans-serif;color:var(--acc)}
+nav a{color:#fff;text-decoration:none}
+h1{font-size:clamp(28px,7vw,54px);margin:48px 0 12px;font-weight:800}
+.btn{display:inline-block;background:var(--acc);color:#16233b;border:0;border-radius:6px;padding:12px 20px;font:600 16px "Golos Text",sans-serif;text-decoration:none;cursor:pointer}
+.tread{height:34px;margin-top:40px;background:repeating-linear-gradient(60deg,var(--acc) 0 14px,transparent 14px 30px)}
+section{padding-top:40px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+select,input{font:inherit;padding:11px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);max-width:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.item span{color:var(--mut)}
+.price{font-size:20px;font-weight:600}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--card)}
+td,th{padding:12px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+form{display:grid;gap:10px;max-width:420px}
+footer{padding:40px 0;color:var(--mut)}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<nav><b>Протектор</b><a href="#shop">Шины</a><a href="#service">Цены</a><a href="#book">Запись</a></nav>
+<h1>Подберём и переобуем за один визит</h1>
+<p>Летние, зимние и всесезонные шины. Шиномонтаж и балансировка.</p>
+<a class="btn" href="#shop">Выбрать шины</a>
+</div>
+<div class="tread"></div>
+</header>
+<main class="wrap">
+<section id="shop">
+<h2>Шины в наличии</h2>
+<div class="filters">
+<select id="s" aria-label="Сезон"><option value="">Любой сезон</option><option>Летние</option><option>Зимние</option><option>Всесезонные</option></select>
+<select id="r" aria-label="Диаметр"><option value="">Любой диаметр</option><option>R15</option><option>R16</option><option>R17</option></select>
+</div>
+<div class="grid" id="list"></div>
+</section>
+<section id="service">
+<h2>Шиномонтаж, комплект из 4 колёс</h2>
+<div class="scroll"><table>
+<tr><th>Услуга</th><th>R13–R15</th><th>R16–R17</th><th>R18+</th></tr>
+<tr><td>Переобувка с балансировкой</td><td>2 200 ₽</td><td>2 800 ₽</td><td>3 600 ₽</td></tr>
+<tr><td>Только балансировка</td><td>900 ₽</td><td>1 200 ₽</td><td>1 600 ₽</td></tr>
+<tr><td>Сезонное хранение</td><td>3 000 ₽</td><td>3 500 ₽</td><td>4 200 ₽</td></tr>
+</table></div>
+<p>Ремонт прокола — от 500 ₽.</p>
+</section>
+<section id="book">
+<h2>Запись на сервис</h2>
+<form id="f">
+<input id="n" placeholder="Ваше имя" aria-label="Ваше имя" required>
+<input type="tel" placeholder="Телефон" aria-label="Телефон" required>
+<input id="w" placeholder="Что нужно: услуга или модель шин" aria-label="Что нужно">
+<button class="btn">Записаться</button>
+<p id="ok" role="status"></p>
+</form>
+</section>
+<footer>Адрес: укажите адрес. Телефон: укажите телефон. Ежедневно 9:00–20:00.</footer>
+</main>
+<script>
+const T=[["Cordiant Comfort 2","Летние","R15","195/65",5200],["Nokian Tyres Hakka Green 3","Летние","R16","205/55",7400],["Michelin Primacy 4","Летние","R17","225/50",13500],["Ikon Character Ice 7","Зимние","R15","185/65",6300],["Cordiant Snow Cross 2","Зимние","R16","205/55",7100],["Pirelli Ice Zero","Зимние","R17","225/65",12800],["Kama Flame A/T","Всесезонные","R15","205/70",6800],["Goodyear Vector 4Seasons","Всесезонные","R16","205/55",10200]];
+const draw=()=>{const a=T.filter(t=>(!s.value||t[1]==s.value)&&(!r.value||t[2]==r.value));
+list.innerHTML=a.length?a.map(t=>`<div class="item"><b>${t[0]}</b><span>${t[3]} ${t[2]}, ${t[1].toLowerCase()}</span><div class="price">${t[4].toLocaleString("ru")} ₽</div><button class="btn" data-n="${t[0]} ${t[3]} ${t[2]}">Заказать</button></div>`).join(""):"<p>Таких шин нет. Измените сезон или диаметр.</p>"};
+s.onchange=r.onchange=draw;draw();
+list.onclick=e=>{const n=e.target.dataset.n;if(n){w.value=n;book.scrollIntoView()}};
+f.onsubmit=e=>{e.preventDefault();ok.textContent="Это демо: заявка пока никуда не отправляется. Подключите приём заявок перед запуском."};
+</script>
+</body>
+</html>
